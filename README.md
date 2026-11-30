@@ -1,57 +1,92 @@
 # Cindergrain
 
-A 60 FPS falling-sand alchemy & sparks sandbox with **35 elements**, real-time **heat diffusion & phase transitions**, **Wireworld-style directional electricity**, GPU-composited **emissive bloom**, **Thermal Vision**, procedural **Web Audio SFX**, and a **26-recipe Alchemy Discovery Codex**.
+Cindergrain is a 60 FPS falling-sand sandbox in the browser. It simulates 35 elements, heat transfer, electric circuits, blast waves, glow effects, and 26 alchemy reactions.
 
 ## Features
 
-- **35 Elements Across 5 Categories**:
-  - **Powders**: Sand, Seed, Ash, Salt, Snow, Rust, Gunpowder, Thermite
-  - **Liquids**: Water, Oil, Brine, Acid, Lava, Molten Glass, Liquid N2
-  - **Solids**: Stone, Wood, Metal, Plant, Ice, Glass, Obsidian, Wax, Crystal
-  - **Gases & Energy**: Fire, Smoke, Steam, Hydrogen, Toxic Gas, Spark
-  - **Circuits & Lab Utilities**: Wire, Fuse, C4, Cloner, Void
-- **Alchemy Discovery Codex & Alchemist Mode**: Tracks **26 named transmutations** across 5 tiers with live Discovery Toasts. Play in **Free Sandbox** (all elements unlocked) or switch to **Alchemist Mode** (start with 10 Primordials + Cloner/Void and unlock the remaining 23 elements via live reactions and phase shifts).
-- **Thermal Physics & Thermal Vision**: Per-cell double-buffered heat conduction (`-210°C` to `2500°C`), melting/freezing/boiling/auto-ignition, Heat & Cool Wands, and a 256-step infrared false-color **Thermal Vision** overlay.
-- **Wireworld Sparks & Shockwaves**: Directional electrical pulses along Copper Wire & Metal, 1-cell spark arcs, electrolysis, fulgurite glass, timed Fuses, and radial shockwave explosions (`Gunpowder`, `C4`, `Hydrogen`).
-- **Dual-Canvas Emissive Bloom & Procedural Audio**: Crisp `360 × 225` pixel buffer paired with a half-res GPU-blurred bloom pass and zero-asset Web Audio synthesis (fire crackle, sizzle/acid fizz, spark zaps, sub-bass blasts, and discovery chimes).
-- **Pro Tools, Presets & Vault**: 9 tools (Brush, Square, Line, Flood Fill, Spray, Heat Wand, Cool Wand, Eyedropper, Eraser), Overwrite Solids toggle, 15-level Undo/Redo, **5 starter dioramas** (*Alchemist's Crucible*, *Volcanic Island*, *Spark Detonator*, *Acid Foundry*, *Cryo Terrarium*), 4 local Save Slots, 3× PNG Snapshot export with glow, and `.cinder.json` blueprint import/export.
+### Elements (35 total in 5 groups)
 
-## Controls & Shortcuts
+- **Powders (8)**: Sand, Seed, Ash, Salt, Snow, Rust, Gunpowder, and Thermite.
+- **Liquids (7)**: Water, Oil, Brine, Acid, Lava, Molten Glass, and Liquid N2.
+- **Solids (9)**: Stone, Wood, Metal, Plant, Ice, Glass, Obsidian, Wax, and Crystal.
+- **Gases and Energy (6)**: Fire, Smoke, Steam, Hydrogen, Toxic Gas, and Spark.
+- **Circuits and Lab Tools (5)**: Wire, Fuse, C4, Cloner, and Void.
+
+### Discovery Codex and Alchemist Mode
+
+- The simulation tracks 26 reactions across 5 tiers and shows a notification for each new discovery.
+- In **Sandbox Mode**, all 35 elements are available at once.
+- In **Alchemist Mode**, you start with 10 base elements and 2 lab tools (`Cloner` and `Void`). You unlock the other 23 elements through live reactions and temperature changes.
+
+### Heat Simulation and Thermal Vision
+
+- Every cell holds a temperature from `-210°C` to `2500°C` and transfers heat to adjacent cells.
+- Materials melt, freeze, boil, condense, and ignite at set temperature limits.
+- Use the **Heat Wand** and **Cool Wand** to change cell temperatures directly.
+- Turn on **Thermal Vision** to view a color heat map of the chamber.
+
+### Electric Circuits and Explosions
+
+- Electric pulses travel in one direction along `Wire` and `Metal` using Wireworld rules.
+- `Spark` jumps across 1-cell air gaps, splits `Water` into `Hydrogen`, turns `Brine` into `Acid`, and melts `Sand` into `Molten Glass`.
+- `Fuse` burns steadily to ignite `Gunpowder`, `Hydrogen`, and `C4` with blast waves.
+
+### Visual Glow and Sound
+
+- The primary canvas renders a `360 × 225` pixel grid. A second canvas adds a soft glow to fire, lava, sparks, acid, and crystals.
+- The Web Audio engine generates sound effects in real time without external audio files. It plays fire crackle, acid hiss, electric zaps, explosions, and discovery chimes.
+
+### Tools, Preset Scenes, and Vault
+
+- Draw with 9 tools: Brush, Square, Line, Flood Fill, Spray, Heat Wand, Cool Wand, Eyedropper, and Eraser.
+- Turn **Overwrite Solids** on or off to protect walls while you pour liquids.
+- Undo or redo up to 15 actions.
+- Load 5 starter scenes: *Alchemist's Crucible*, *Volcanic Island*, *Spark Detonator*, *Acid Foundry*, and *Cryo Terrarium*.
+- Save up to 4 scenes in the local **Vault**, export 3× PNG images with glow, or import and export `.cinder.json` blueprints.
+
+## Controls and Shortcuts
 
 | Input | Action |
 | :--- | :--- |
-| **Left Drag** | Paint active tool (`Line` previews on drag; `Fill` floods on click) |
-| **Right Drag** | Instant Eraser |
-| **`Alt + Click`** | Eyedropper sample element |
-| **Scroll Wheel** / `[` `]` | Adjust brush size (`1–24`) |
-| `Space` | Play / Pause simulation |
-| `.` | Single-step forward |
-| `C` | Clear chamber (undoable) |
-| `T` | Toggle Thermal Vision |
-| `B` | Toggle Emissive Bloom |
-| `M` | Mute / Unmute Web Audio SFX |
-| `E` / `I` | Select Eraser / Eyedropper |
-| `Ctrl+Z` / `Ctrl+Y` | Undo / Redo (`Ctrl+Shift+Z` also Redo) |
-| `Escape` | Close Codex, Presets, or Vault drawer/modal |
+| **Left Drag** | Paint with the active tool (`Line` shows a preview on drag; `Fill` floods the area on click). |
+| **Right Drag** | Erase cells directly. |
+| **`Alt + Click`** | Sample the element under the pointer. |
+| **Scroll Wheel** or `[` `]` | Change the brush size (`1–24`). |
+| `Space` | Start or pause the simulation. |
+| `.` | Advance the simulation by one step. |
+| `C` | Clear the chamber. |
+| `T` | Turn Thermal Vision on or off. |
+| `B` | Turn the glow effect on or off. |
+| `M` | Mute or unmute the audio. |
+| `E` / `I` | Select the Eraser or Eyedropper tool. |
+| `Ctrl+Z` / `Ctrl+Y` | Undo or redo the last action (`Ctrl+Shift+Z` also redoes). |
+| `Escape` | Close the open drawer or modal. |
 
 ## Quick Start
 
-```bash
-bun install
-bun run dev
-```
+1. Install the dependencies:
 
-### Scripts
+   ```bash
+   bun install
+   ```
+
+2. Start the development server:
+
+   ```bash
+   bun run dev
+   ```
+
+### Available Commands
 
 ```bash
-bun test           # Run physics, codex reachability DAG, and serialization tests
-bun run typecheck  # Strict TypeScript check (tsc --noEmit)
-bun run build      # Typecheck + production Vite bundle
+bun test           # Run physics, recipe graph, and serialization tests
+bun run typecheck  # Run strict TypeScript type checks
+bun run build      # Check types and build the production bundle
 ```
 
 ## Tech Stack
 
-- **UI**: React 19, TypeScript, Tailwind CSS v4, Lucide Icons
-- **Engine**: Pure framework-free TypeScript (`Uint8Array` / `Float32Array` / `Uint16Array` Structure-of-Arrays)
-- **Rendering & Audio**: Dual-Canvas2D (Pixel + Emissive Bloom + Cursor Overlay) & Procedural Web Audio API
-- **Tooling**: Bun & Vite
+- **Interface**: React 19, TypeScript, Tailwind CSS v4, and Lucide Icons.
+- **Simulation Engine**: Standalone TypeScript with TypedArrays (`Uint8Array`, `Float32Array`, and `Uint16Array`).
+- **Graphics and Audio**: Dual Canvas2D layers and the Web Audio API.
+- **Build Tools**: Bun and Vite.

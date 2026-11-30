@@ -2,7 +2,7 @@
   "name": "cindergrain",
   "private": true,
   "version": "0.1.0",
-  "description": "A 60 FPS falling-sand alchemy & sparks sandbox with 35 elements, heat diffusion, Wireworld electricity, emissive bloom, Thermal Vision, and a 26-recipe Discovery Codex.",
+  "description": "Cindergrain is a 60 FPS falling-sand sandbox in the browser. It simulates 35 elements, heat transfer, electric circuits, blast waves, glow effects, and 26 alchemy reactions.",
   "type": "module",
   "scripts": {
     "dev": "vite",
